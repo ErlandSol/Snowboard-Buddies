@@ -24,9 +24,8 @@ func Reset():
 	pass
 
 func _ready() -> void:
-	StartRound(Rounds.Race.AuroraAlps)
+	StartRound(Rounds.Race.AuroraAlps,1,3)
 	SignalBus.OnPlayerEnterGoalArea.connect(EnterGoal)
-
 
 func StartRound(round, playerCount = 1, botCount = 4):
 	currentRound = round
@@ -38,7 +37,6 @@ func EndRound():
 	currentLevel.queue_free()
 	Reset()
 	
-
 func SpawnPlayers(playerCount = 1, botCount = 4):
 	var startPositions = currentLevel.levelStart.GetSpawnLocations()
 
@@ -54,7 +52,7 @@ func SpawnPlayers(playerCount = 1, botCount = 4):
 		player.cameraController = player.cameraViewport.cameraController
 		player.id = currentID
 		player.NPC = false
-		print(currentID)
+		#print(currentID)
 		currentID += 1
 		
 	
@@ -66,15 +64,12 @@ func SpawnPlayers(playerCount = 1, botCount = 4):
 		player.rotation = currentLevel.levelStart.rotation
 		player.id = currentID
 		player.NPC = true
-		print(currentID)
+		#print(currentID)
 		currentID += 1
 		#player.cameraViewport = ViewportManager.Instance.AddCamera(player)
 		#player.cameraController = player.cameraViewport.cameraController
-		
 	playerPositions.append_array(players)
 	pass
-
-
 
 
 func EnterGoal(player):

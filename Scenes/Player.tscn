@@ -1,8 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://c1j2qrpth847e"]
+[gd_scene load_steps=14 format=4 uid="uid://c1j2qrpth847e"]
 
 [ext_resource type="Script" uid="uid://ttgrly0k0bha" path="res://Scripts/Player.gd" id="1_kyqiw"]
 [ext_resource type="PackedScene" uid="uid://dm8vwe2s7f5eg" path="res://Blender/Snowman.blend" id="2_52ee3"]
-[ext_resource type="PackedScene" uid="uid://j6q406ltbkwa" path="res://Blender/snowboard.blend" id="2_kyqiw"]
+[ext_resource type="Script" uid="uid://ciwrwclqojlli" path="res://Scripts/AI.gd" id="2_bhhdu"]
 [ext_resource type="Script" uid="uid://mgo8ru2j2db6" path="res://Scripts/EditorGizmos.gd" id="3_dewec"]
 [ext_resource type="Texture2D" uid="uid://1nm30va5tfnj" path="res://Textures/Div/arrow_1.png" id="3_gntrk"]
 [ext_resource type="Texture2D" uid="uid://ca7ps7cm6un8" path="res://Textures/Div/circle_1.png" id="5_5ixxa"]
@@ -16,10 +16,61 @@ height = 1.65
 radius = 0.29492188
 height = 1.3106384
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iglws"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_color = Color(0.48699993, 0.1446206, 0.10357412, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_a785l"]
+_surfaces = [{
+"aabb": AABB(-0.5005948, -2.1807866, -0.62267375, 1.0011896, 2.80228, 1.1868892),
+"format": 34896613377,
+"index_count": 180,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAwAQAAEAEAACAAEAAwAAABEAAwASABAAAwARABIAAAATABEACgAAAAIAAAAKABMAEAAUAAIAEgAVABAAFQAUABAACgACAAwAFAAMAAIADgAKAAwACgAWABMACgAOABYADgAMAA8AFgAOAA8AFAAXAAwAFwAPAAwAFgAPABgAFwAYAA8AEwAWABkAGQAWABgAGgAXABQAFQAaABQAGwAYABcAGgAbABcAGQAYABwAGwAcABgAEwAZAB0AEQATAB0ADQAZABwAHQAZAA0ADQAcAAsAEQAdAB4AHQANAAkACQANAAsAHgAdAAkAEgARAB4ACAALABwACQALAAgACAAcABsAHgAJAAcABwAJAAgAEgAeAB8AHwAeAAcAEgAfABUABgAIABsABwAIAAYABgAbABoAHwAHAAQABAAHAAYAHwAFABUAHwAEAAUABQAaABUABAAGAAUABQAGABoA"),
+"lods": [0.27792132, PackedByteArray("AAABAAIAAAADAAEAAwAEAAEAAwAAAAQABAAFAAEABQACAAEABAAGAAUABQAGAAIABAAAAAcABAAHAAYABwAIAAYABgAIAAIAAAAJAAcABwAJAAgAAAAKAAkACgAAAAIACQALAAgACgACAAwAAgAIAAwACgANAAkACQANAAsADgAKAAwACgAOAA0ACAAPAAwACAALAA8ADgAMAA8ADQAPAAsADQAOAA8A")],
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("JgAAABxFAAAAAMzpXhoAAE0Am7otRQAAJgA6dHUaAADY/zp0dRoAAP//zOleGgAAsf+bui1FAADY/wAAHEUAAOL/yqtmwQAA2P8AAGPBAAAmAAAAY8EAAM3/nfgc8gAAHADKq2bBAADY/zp0JfIAACYAOnQl8gAAMQCd+BzyAACIVf//FwAAAGFVAABiPwAAYVU6dAAAAABhVQAAqs8AADtVaaREPwAAdqr//xcAAABhVaFz9v8AAGxVOrOazwAAV1WU8P//AACdqqFz9v8AAMOqaaREPwAAkqo6s5rPAACnqpTw//8AAJ2qAACqzwAAnaoAAGI/AACdqjp0AAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6n1mt"]
+resource_name = "snowboard_Cube_001"
+_surfaces = [{
+"aabb": AABB(-0.5005948, -2.1807866, -0.62267375, 1.0011896, 2.80228, 1.1868892),
+"attribute_data": PackedByteArray("/1+x1P+f/7//n7HU/1//v/9fBur/nwbq/1////+f////X/9//5//f/+f/7//X/+//x9Na/9fTWv/H/9//1/4Vf+f/z//n/hV/1//P/9fTWv/n01r/1//f/+f/3//n/hV/9//P//f+FX/n/8//x/4Vf9f/z//X/hV/x//P/9fAAD/nwAA/5//P/8fTWv/H/hV/1/4Vf9fTWv/n/9//99Na//f/3//n01r/59Na/+f+FX/301r/9/4Vf9fVJX/n1SV/1+qqv+fqqr/X1UV/59VFf9fqir/n6oqqkrsUv9f/z+qSv8/VTXsUlU1/z+pyuxSqcr/P1S17FJUtf8/VTX/f6pKQWiqSv9//1//f1U1QWhVNUFoqkrsUqpKQWhVNexSVLX/f6nKQWipyv9/VLVBaFS1QWipyuxSqcpBaFS17FI="),
+"format": 34896613399,
+"index_count": 180,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAACAAUABgAEAAUABgAFAAcALgAJAC8ALgAIAAkAMAAuAC8AMAAvADEACwAwADEACwAxAAoADwAQABEADwASABAAEwAPABEAEwARABQAFQATABQAFQAUABYAMgAgADMAMgAfACAANAAyADMANAAzADUAHAA0ADUAHAA1ACEANgA3AB0ANgA4ADcAOQA4ADYAOQA6ADgAGwA6ADkAGwAeADoAOwAYABkAOwA8ABgAPQA8ADsAPQA+ADwAFwA+AD0AFwAaAD4APwBAAEEAQQBAAA0AQQANAEIAPwBDAEAADgBDAD8ADgAMAEMARABFAEYARgBFACQARgAkACUARABHAEUAIgBHAEQAIgAjAEcASABJAEoASgBJACcASgAnACgASABLAEkAJgBLAEgAJgApAEsATABNAE4ATgBNAC0ATgAtACwATABPAE0AKgBPAEwAKgArAE8A"),
+"lods": [0.27792132, PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAACAAUABgAEAAUABgAFAAcACAAJAAoACwAIAAoACAAMAA0ADgAMAAgADwAQABEADwASABAAEwAPABEAEwARABQAFQATABQAFQAUABYAFwAYABkAFwAaABgAGwAcAB0AGwAeABwAHAAfACAAHAAgACEAIgAjACQAIgAkACUAJgAnACgAJgApACcAKgArACwALAArAC0A")],
+"material": SubResource("StandardMaterial3D_iglws"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 80,
+"vertex_data": PackedByteArray("JgAAABxFVdUAAMzpXhpE1U0Am7otRUrVJgA6dHUaQdUmAAAAY8FW1RwAyqtmwVPVJgA6dCXyUNUxAJ34HPJQ1dj/OnR1GhT1///M6V4a6PUAAMzpXhrp9SYAOnR1GoX6JgAAABxFOPrY/wAAHEU4+iYAOnR1GjP82P8AAGPBWNXN/534HPJQ1eL/yqtmwVPV2P86dCXyT9XY/wAAHEVX1bH/m7otRUjV2P86dHUaQ9X//8zpXhpA1eL/yqtmwdj4MQCd+BzyWvkcAMqrZsHY+M3/nfgc8lr5JgAAAGPBApbY/zp0JfIcwNj/AABjwQKWJgA6dCXyR4kmADp0JfLIwDEAnfgc8lzAzf+d+BzyXsAmAAAAHEUAwSYAAABjwTzA2P8AAGPBPMDY/wAAHEUAwf//zOleGlPmTQCbui1Fv/oAAMzpXhpT5rH/m7otRb/6sf+bui1Fp/7i/8qrZsGa/U0Am7otRaf+HADKq2bBmv2dqjp0AADt+Haq//8XACb8YVU6dAAA3/6IVf//FwAk/GFVoXP2/1fAV1WU8P//GcCdqqFz9v//v6eqlPD//xrAnaoAAKrPkovY/zp0JfJHiZ2qoXP2/0eFYVUAAKrPkothVaFz9v9HhWxVOrOazzj8V1WU8P//n/ySqjqzms84/KeqlPD//5/8YVU6dAAA5/udqgAAYj8V+J2qOnQAAOf72P86dHUaM/xhVQAAYj8V+GFVAABiPyLAnaoAAKrPA8CdqgAAYj8iwGFVAACqzwPAdqr//xcAyPw7VWmkRD93+4hV//8XAMj8w6pppEQ/d/vDqmmkRD/l/2xVOrOaz3j9O1VppEQ/5f+Sqjqzms94/VPVU9Vh1V7VXNVa1V7VX9VT1VHVVdVV1VfVV9VX1VbVpDx9Pcs6xzo3xTPFK8X7xXEf8GwOE3CfCBHnfqwqqyqnKqcqqSqqKqgqpyqrKqsqpSqjKp4qnyqhKp4qvXrP6t1mYQnPakIFnXbc5vden5bDBQYPoBYIISZfKcET8Ub6u/W79UMKQwrmHoxw/hCAd38I/ZBzD+ae+/P5D4kQ6gn4jwOMFHaJkGjI3w6BdLy53o6Vt705fgsnP5w/7D3sPXTD9MMXwgvCUfWB/wr6Dfp+ALcK8gX0BdsVrTIqQdkgrkCNO1FN25VxRK7AsWugA3ppCAZffLHr9nl66RILX31zDLeToAISixcBCJG3E4tzTQ1YeYUCCoWmBk2NCwV5fUPw1ARQEJYD04S6j2h8T5DgeAHA4UE1BAFAHgfKe+HB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_a785l")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_52ee3"]
+height = 2.3093262
+radius = 1.730957
+
 [node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("boardMesh")]
+collision_layer = 5
 floor_stop_on_slope = false
+floor_snap_length = 0.22
 script = ExtResource("1_kyqiw")
 boardMesh = NodePath("snowboard")
+
+[node name="AI Controller" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_bhhdu")
+collisionMask = 3
 
 [node name="Snowman" parent="." instance=ExtResource("2_52ee3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09370072, 0)
@@ -27,6 +78,7 @@ visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.56890804, 0, 0, 0, 0.56890804, 0, 0, 0, 0.56890804, 0, 0.5629595, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_rpqav")
 
 [node name="Collider" type="CollisionShape3D" parent="."]
@@ -36,8 +88,55 @@ shape = SubResource("CapsuleShape3D_rpqav")
 [node name="BoardPosition" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15446556, 0)
 
-[node name="snowboard" parent="." instance=ExtResource("2_kyqiw")]
+[node name="snowboard" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15446556, 0)
+
+[node name="Cube" type="MeshInstance3D" parent="snowboard"]
+transform = Transform3D(0.4, 0, 0, 0, 0.056605794, 0, 0, 0, 1.073003, 0, 0, 0)
+transparency = 0.54
+mesh = SubResource("ArrayMesh_6n1mt")
+skeleton = NodePath("")
+
+[node name="RaycastArray" type="Node3D" parent="."]
+
+[node name="Raycast" type="RayCast3D" parent="RaycastArray"]
+target_position = Vector3(0, 0, 5)
+collision_mask = 2
+
+[node name="Raycast2" type="RayCast3D" parent="RaycastArray"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+target_position = Vector3(-5, 0, 5)
+collision_mask = 2
+
+[node name="Raycast3" type="RayCast3D" parent="RaycastArray"]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+target_position = Vector3(-5, 0, 0)
+collision_mask = 2
+
+[node name="Raycast4" type="RayCast3D" parent="RaycastArray"]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+target_position = Vector3(-5, 0, -5)
+collision_mask = 2
+
+[node name="Raycast5" type="RayCast3D" parent="RaycastArray"]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+target_position = Vector3(0, 0, -5)
+collision_mask = 2
+
+[node name="Raycast6" type="RayCast3D" parent="RaycastArray"]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+target_position = Vector3(5, 0, -5)
+collision_mask = 2
+
+[node name="Raycast7" type="RayCast3D" parent="RaycastArray"]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+target_position = Vector3(5, 0, 0)
+collision_mask = 2
+
+[node name="Raycast8" type="RayCast3D" parent="RaycastArray"]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+target_position = Vector3(5, 0, 5)
+collision_mask = 2
 
 [node name="Raycasts" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5062875, 0.5)
@@ -76,3 +175,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.731916, 0)
 billboard = 1
 text = "Player"
 script = ExtResource("6_nn08x")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 8.742278e-08, 3.925618e-08, 0.8935125, 0.44903833, -7.8113345e-08, 0.44903833, -0.8935125, 0, 4.033231, -5.1243544)
+visible = false
+
+[node name="PlayerInfluence" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerInfluence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8729248, 1.6170917)
+shape = SubResource("CylinderShape3D_52ee3")
+debug_color = Color(1, 0.8000001, 0, 0.41960785)
+
+[node name="ObjectInfluence" type="Area3D" parent="."]
+visible = false
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObjectInfluence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8729248, 3.186674)
+visible = false
+shape = SubResource("CylinderShape3D_52ee3")
+debug_color = Color(1, 0.8000001, 0, 0.41960785)
+
+[connection signal="body_entered" from="PlayerInfluence" to="AI Controller" method="_on_player_influence_body_entered"]
+[connection signal="body_exited" from="PlayerInfluence" to="AI Controller" method="_on_player_influence_body_exited"]

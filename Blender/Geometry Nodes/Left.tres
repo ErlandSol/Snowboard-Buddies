@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://ca3diudg70o23"]
+
+[ext_resource type="Texture2D" uid="uid://b6cxg8js8qlmy" path="res://Blender/mountain_snow_transition.png" id="1_jccyn"]
+
+[resource]
+resource_name = "Left"
+cull_mode = 2
+albedo_texture = ExtResource("1_jccyn")
+roughness = 0.5

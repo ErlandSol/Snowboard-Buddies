@@ -24,7 +24,7 @@ var cameraViewport : CameraViewport = null
 var cameraController : CameraController = null
 var xInput := 0.0
 var canJump = true
-
+var maxSpeed := 12.0
 var jumpBuffer := Buffer.new(0.15, 0.15, true)
 
 var maxTurnSpeed := 20.0
@@ -37,17 +37,22 @@ var item: Item = null
 @onready var raycast_back_left: RayCast3D = $"Raycasts/Raycast Back Left"
 @onready var raycast_back_right: RayCast3D = $"Raycasts/Raycast Back Right"
 
+
 var snowman := false
 var parachute := false
 var frozen := false
+var rayCount := 8
+
+@onready var aiController : AI = %"AI Controller"
 
 @onready var snowmanMesh: Node3D = $Snowman
 const PROJECTILE = preload("uid://bc4q8ewew1svk")
 
 
-
 func _ready():
-	DebugDraw3D.scoped_config().set_thickness(0.02).set_center_brightness(0.5)
+	
+	DebugDraw3D.scoped_config().set_thickness(0.04).set_center_brightness(0.5)
+
 
 func GetRaycastNormal() -> Vector3:
 	var normalFrontLeft := Vector3.ZERO
@@ -73,16 +78,14 @@ func PlayerInput(delta):
 	
 	if Input.is_action_just_pressed("shoot"):
 		shoot()
-	
-func NPCInput(delta):
-	var path3d = Game.currentLevel.path3d
-	var target_global_pos: Vector3 = position + forwardDirection*10
-	var target_local_pos: Vector3 = path3d.to_local(target_global_pos)
-	var g =  path3d.curve.get_closest_point(target_local_pos)
-	var b = (g-global_position)
-	turnSpeed = b.dot(sideDirection)
-	turnSpeed = clamp(turnSpeed,-maxTurnSpeed*turnSpeedMultiplier,maxTurnSpeed*turnSpeedMultiplier)
-	rotate_y(turnSpeed*delta)
+		
+	if jumpBuffer.should_run_action():
+		#maxSpeed = 15
+		Jump()
+		
+	if Input.is_action_pressed("back"):
+		velocity -= forwardDirection.normalized() * .1
+
 
 func shoot():
 	var p = PROJECTILE.instantiate()
@@ -102,6 +105,12 @@ func BecomeSnowman():
 	snowmanMesh.visible = false
 	pass
 	
+func LookTowards(direction, delta):
+	turnSpeed = direction.dot(sideDirection)
+	rotate_y(turnSpeed*delta)
+	#var b = position-global_position
+		
+	
 	
 func _process(delta: float) -> void:
 	if cameraViewport:
@@ -112,10 +121,7 @@ func _process(delta: float) -> void:
 			2: suffix = "nd"
 			3: suffix = "rd"
 			#4: suffix = "th"
-			
 		cameraViewport.get_node("%PositionLabel").text = str(racePosition) + suffix
-		#cameraViewport.apply_effect(velocity.dot(forwardDirection)*0.05)
-	
 
 func updateDirections():
 	forwardDirection = transform.basis.z.normalized()
@@ -135,19 +141,20 @@ func GroundedBehaviour(delta):
 	var yVelocity = velocity.y
 	velocity.y = 0
 	velocity = velocity.length() * forwardDirection * sign(velocity.dot(forwardDirection))
-	velocity.y = yVelocity	
+	velocity.y = yVelocity
+	
+
 
 func ClampVelocity():
-	velocity.x = clamp(velocity.x, -20,20)
-	velocity.z = clamp(velocity.z, -20,20)	
+	velocity.x = clamp(velocity.x, -maxSpeed,maxSpeed)
+	velocity.z = clamp(velocity.z, -maxSpeed,maxSpeed)	
 
 func ApplyGravity(delta):
 	velocity += Vector3.DOWN * 10 * delta
 
-func JumpLogic():
-	if jumpBuffer.should_run_action():
-		velocity.y = 3
-		velocity += forwardDirection.normalized() * 1.5	
+func Jump():
+	#velocity.y = 3
+	velocity += forwardDirection.normalized() * 1.5	
 
 func TurnLogic(delta):
 	var turnVelocity = 17 * 0.001 * xInput
@@ -155,16 +162,18 @@ func TurnLogic(delta):
 	
 func _physics_process(delta: float) -> void:	
 	if not snowman:
-		if NPC: NPCInput(delta)
+		if NPC: aiController.NPCInput(delta)
 		else: PlayerInput(delta)
-
+		#aiController.NPCInput(delta)
+	updateDirections()
+	
+	
 	if is_on_floor():
 		GroundedBehaviour(delta)
-
+	else:
+		ApplyGravity(delta)
 	TurnLogic(delta)
 	ClampVelocity()
-	ApplyGravity(delta)
-	JumpLogic()
 	move_and_slide()
 
 func AlignWithGround(normal: Vector3, delta: float) -> void:

@@ -120,6 +120,7 @@ layout_mode = 2
 text = "Time trials"
 
 [node name="Viewport Canvas" type="CanvasLayer" parent="."]
+visible = false
 script = ExtResource("16_2w5on")
 
 [node name="Panel" type="Panel" parent="Viewport Canvas"]

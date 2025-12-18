@@ -14,19 +14,10 @@ var _owner : Player = null
 
 func FollowPath(delta):
 	var path3d = Game.currentLevel.path3d
-	var target_global_pos: Vector3 = position + velocity * forwardDirection*5
-	var target_local_pos: Vector3 = path3d.to_local(target_global_pos)
-	var g =  path3d.curve.get_closest_point(target_local_pos)
-	var b = (g-global_position)
-	turnSpeed = b.dot(sideDirection)
-	turnSpeed = clamp(turnSpeed,-1,1)
-	rotate_y(turnSpeed*delta)
+	pass
 
 func FollowPlayer(player: Player,delta):
-	var b = (player.global_position-global_position)
-	turnSpeed = b.dot(sideDirection)
-	turnSpeed = clamp(turnSpeed,-1,1)
-	rotate_y(turnSpeed*delta)
+	pass
 
 func _physics_process(delta: float) -> void:
 	
