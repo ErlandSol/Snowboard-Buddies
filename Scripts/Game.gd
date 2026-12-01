@@ -24,7 +24,7 @@ func Reset():
 	pass
 
 func _ready() -> void:
-	StartRound(Rounds.Race.AuroraAlps,1,3)
+	StartRound(Rounds.Race.AuroraAlps,1,0)
 	SignalBus.OnPlayerEnterGoalArea.connect(EnterGoal)
 
 func StartRound(round, playerCount = 1, botCount = 4):

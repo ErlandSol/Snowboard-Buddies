@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://ndw1jryeo11u"]
+[gd_scene format=3 uid="uid://ndw1jryeo11u"]
 
 [ext_resource type="Script" uid="uid://b47jpjs2x1mg2" path="res://Scenes/Main.gd" id="1_bmxlf"]
 [ext_resource type="Script" uid="uid://bsrbx40sksmph" path="res://Scripts/LevelContainer.gd" id="2_pbw6q"]
@@ -29,12 +29,12 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=2099219226]
 script = ExtResource("1_bmxlf")
 
-[node name="Menu" type="CanvasLayer" parent="."]
+[node name="Menu" type="CanvasLayer" parent="." unique_id=1822960844]
 
-[node name="Panel2" type="Panel" parent="Menu"]
+[node name="Panel2" type="Panel" parent="Menu" unique_id=1449132348]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,7 +43,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2w5on")
 
-[node name="Modes" type="VBoxContainer" parent="Menu/Panel2"]
+[node name="Modes" type="VBoxContainer" parent="Menu/Panel2" unique_id=912194251]
 visible = false
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
@@ -51,16 +51,16 @@ anchors_preset = -1
 anchor_right = 0.053645834
 anchor_bottom = 0.09351852
 
-[node name="Singleplayer" type="Button" parent="Menu/Panel2/Modes"]
+[node name="Singleplayer" type="Button" parent="Menu/Panel2/Modes" unique_id=577097231]
 layout_mode = 2
 focus_neighbor_top = NodePath("../Multiplayer")
 focus_neighbor_bottom = NodePath("../HBoxContainer/Splitscreen")
 text = "Singleplayer"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Menu/Panel2/Modes"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Menu/Panel2/Modes" unique_id=1382205682]
 layout_mode = 2
 
-[node name="Splitscreen" type="Button" parent="Menu/Panel2/Modes/HBoxContainer"]
+[node name="Splitscreen" type="Button" parent="Menu/Panel2/Modes/HBoxContainer" unique_id=1907436416]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_neighbor_top = NodePath("../../Singleplayer")
@@ -69,34 +69,34 @@ focus_neighbor_bottom = NodePath("../../Multiplayer")
 text = "Splitscreen
 "
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Menu/Panel2/Modes/HBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Menu/Panel2/Modes/HBoxContainer" unique_id=1197867591]
 visible = false
-layout_direction = 2
 layout_mode = 2
+layout_direction = 2
 alignment = 1
 
-[node name="2" type="Button" parent="Menu/Panel2/Modes/HBoxContainer/HBoxContainer"]
+[node name="2" type="Button" parent="Menu/Panel2/Modes/HBoxContainer/HBoxContainer" unique_id=1726390147]
 layout_mode = 2
 text = "2"
 
-[node name="3" type="Button" parent="Menu/Panel2/Modes/HBoxContainer/HBoxContainer"]
+[node name="3" type="Button" parent="Menu/Panel2/Modes/HBoxContainer/HBoxContainer" unique_id=1418088588]
 layout_mode = 2
 text = "3
 "
 
-[node name="4" type="Button" parent="Menu/Panel2/Modes/HBoxContainer/HBoxContainer"]
+[node name="4" type="Button" parent="Menu/Panel2/Modes/HBoxContainer/HBoxContainer" unique_id=619890294]
 layout_mode = 2
 text = "4
 "
 
-[node name="Multiplayer" type="Button" parent="Menu/Panel2/Modes"]
+[node name="Multiplayer" type="Button" parent="Menu/Panel2/Modes" unique_id=1924599004]
 layout_mode = 2
 focus_neighbor_top = NodePath("../HBoxContainer/Splitscreen")
 focus_neighbor_bottom = NodePath("../Singleplayer")
 text = "Multiplayer
 "
 
-[node name="Modes2" type="VBoxContainer" parent="Menu/Panel2"]
+[node name="Modes2" type="VBoxContainer" parent="Menu/Panel2" unique_id=600132150]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
 anchors_preset = -1
@@ -106,24 +106,24 @@ offset_top = -1.0
 offset_right = 97.0
 offset_bottom = -1.0
 
-[node name="Race" type="Button" parent="Menu/Panel2/Modes2"]
+[node name="Race" type="Button" parent="Menu/Panel2/Modes2" unique_id=1638467744]
 layout_mode = 2
 text = "Race"
 
-[node name="Freestyle" type="Button" parent="Menu/Panel2/Modes2"]
+[node name="Freestyle" type="Button" parent="Menu/Panel2/Modes2" unique_id=768570987]
 layout_mode = 2
 text = "Freestyle
 "
 
-[node name="Time Trials" type="Button" parent="Menu/Panel2/Modes2"]
+[node name="Time Trials" type="Button" parent="Menu/Panel2/Modes2" unique_id=1129430208]
 layout_mode = 2
 text = "Time trials"
 
-[node name="Viewport Canvas" type="CanvasLayer" parent="."]
+[node name="Viewport Canvas" type="CanvasLayer" parent="." unique_id=1032847500]
 visible = false
 script = ExtResource("16_2w5on")
 
-[node name="Panel" type="Panel" parent="Viewport Canvas"]
+[node name="Panel" type="Panel" parent="Viewport Canvas" unique_id=228907613]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -131,7 +131,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rgh2o")
 
-[node name="Viewport grid" type="GridContainer" parent="Viewport Canvas"]
+[node name="Viewport grid" type="GridContainer" parent="Viewport Canvas" unique_id=185473658]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -140,9 +140,9 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Level Container" type="Node3D" parent="."]
+[node name="Level Container" type="Node3D" parent="." unique_id=1453694402]
 script = ExtResource("2_pbw6q")
 
-[node name="SlopePath" type="Node3D" parent="."]
+[node name="SlopePath" type="Node3D" parent="." unique_id=1062539779]
 script = ExtResource("4_rgh2o")
 metadata/_custom_type_script = "uid://bbucmjjyvixrl"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://c1j2qrpth847e"]
+[gd_scene format=4 uid="uid://c1j2qrpth847e"]
 
 [ext_resource type="Script" uid="uid://ttgrly0k0bha" path="res://Scripts/Player.gd" id="1_kyqiw"]
 [ext_resource type="PackedScene" uid="uid://dm8vwe2s7f5eg" path="res://Blender/Snowman.blend" id="2_52ee3"]
@@ -60,141 +60,141 @@ shadow_mesh = SubResource("ArrayMesh_a785l")
 height = 2.3093262
 radius = 1.730957
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("boardMesh")]
+[node name="Player" type="CharacterBody3D" unique_id=2084418939 node_paths=PackedStringArray("boardMesh")]
 collision_layer = 5
 floor_stop_on_slope = false
 floor_snap_length = 0.22
 script = ExtResource("1_kyqiw")
 boardMesh = NodePath("snowboard")
 
-[node name="AI Controller" type="Node3D" parent="."]
+[node name="AI Controller" type="Node3D" parent="." unique_id=1151131414]
 unique_name_in_owner = true
 script = ExtResource("2_bhhdu")
 collisionMask = 3
 
-[node name="Snowman" parent="." instance=ExtResource("2_52ee3")]
+[node name="Snowman" parent="." unique_id=325556217 instance=ExtResource("2_52ee3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09370072, 0)
 visible = false
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=682112262]
 transform = Transform3D(0.56890804, 0, 0, 0, 0.56890804, 0, 0, 0, 0.56890804, 0, 0.5629595, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_rpqav")
 
-[node name="Collider" type="CollisionShape3D" parent="."]
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=147314155]
 transform = Transform3D(1, 2.1175824e-22, 3.5527137e-15, 0, 1.0000001, 3.5527137e-15, -3.5527137e-15, 0, 1, -1.0469974e-22, 0.660035, 0)
 shape = SubResource("CapsuleShape3D_rpqav")
 
-[node name="BoardPosition" type="Node3D" parent="."]
+[node name="BoardPosition" type="Node3D" parent="." unique_id=1146436362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15446556, 0)
 
-[node name="snowboard" type="Node3D" parent="."]
+[node name="snowboard" type="Node3D" parent="." unique_id=1508564581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15446556, 0)
 
-[node name="Cube" type="MeshInstance3D" parent="snowboard"]
+[node name="Cube" type="MeshInstance3D" parent="snowboard" unique_id=154865575]
 transform = Transform3D(0.4, 0, 0, 0, 0.056605794, 0, 0, 0, 1.073003, 0, 0, 0)
 transparency = 0.54
 mesh = SubResource("ArrayMesh_6n1mt")
 skeleton = NodePath("")
 
-[node name="RaycastArray" type="Node3D" parent="."]
+[node name="RaycastArray" type="Node3D" parent="." unique_id=1708052643]
 
-[node name="Raycast" type="RayCast3D" parent="RaycastArray"]
+[node name="Raycast" type="RayCast3D" parent="RaycastArray" unique_id=2111220928]
 target_position = Vector3(0, 0, 5)
 collision_mask = 2
 
-[node name="Raycast2" type="RayCast3D" parent="RaycastArray"]
+[node name="Raycast2" type="RayCast3D" parent="RaycastArray" unique_id=2084998731]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 target_position = Vector3(-5, 0, 5)
 collision_mask = 2
 
-[node name="Raycast3" type="RayCast3D" parent="RaycastArray"]
+[node name="Raycast3" type="RayCast3D" parent="RaycastArray" unique_id=1389170026]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
 target_position = Vector3(-5, 0, 0)
 collision_mask = 2
 
-[node name="Raycast4" type="RayCast3D" parent="RaycastArray"]
+[node name="Raycast4" type="RayCast3D" parent="RaycastArray" unique_id=1202636360]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
 target_position = Vector3(-5, 0, -5)
 collision_mask = 2
 
-[node name="Raycast5" type="RayCast3D" parent="RaycastArray"]
+[node name="Raycast5" type="RayCast3D" parent="RaycastArray" unique_id=513441149]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
 target_position = Vector3(0, 0, -5)
 collision_mask = 2
 
-[node name="Raycast6" type="RayCast3D" parent="RaycastArray"]
+[node name="Raycast6" type="RayCast3D" parent="RaycastArray" unique_id=790519607]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
 target_position = Vector3(5, 0, -5)
 collision_mask = 2
 
-[node name="Raycast7" type="RayCast3D" parent="RaycastArray"]
+[node name="Raycast7" type="RayCast3D" parent="RaycastArray" unique_id=1656645765]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
 target_position = Vector3(5, 0, 0)
 collision_mask = 2
 
-[node name="Raycast8" type="RayCast3D" parent="RaycastArray"]
+[node name="Raycast8" type="RayCast3D" parent="RaycastArray" unique_id=1653304036]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
 target_position = Vector3(5, 0, 5)
 collision_mask = 2
 
-[node name="Raycasts" type="Node3D" parent="."]
+[node name="Raycasts" type="Node3D" parent="." unique_id=1551275383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5062875, 0.5)
 
-[node name="Raycast Front Left" type="RayCast3D" parent="Raycasts"]
+[node name="Raycast Front Left" type="RayCast3D" parent="Raycasts" unique_id=1954071249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20000005, 0, 0)
 target_position = Vector3(0, -2, 0)
 
-[node name="Raycast Front Right" type="RayCast3D" parent="Raycasts"]
+[node name="Raycast Front Right" type="RayCast3D" parent="Raycasts" unique_id=625747930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20000005, 0, 0)
 target_position = Vector3(0, -2, 0)
 
-[node name="Raycast Back Left" type="RayCast3D" parent="Raycasts"]
+[node name="Raycast Back Left" type="RayCast3D" parent="Raycasts" unique_id=2086857129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20000005, 0, -1)
 target_position = Vector3(0, -2, 0)
 
-[node name="Raycast Back Right" type="RayCast3D" parent="Raycasts"]
+[node name="Raycast Back Right" type="RayCast3D" parent="Raycasts" unique_id=604565222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20000005, 0, -1)
 target_position = Vector3(0, -2, 0)
 
-[node name="Gizmos" type="Node3D" parent="."]
+[node name="Gizmos" type="Node3D" parent="." unique_id=485077230]
 script = ExtResource("3_dewec")
 
-[node name="Sprite3D" type="Sprite3D" parent="Gizmos"]
+[node name="Sprite3D" type="Sprite3D" parent="Gizmos" unique_id=1732292839]
 transform = Transform3D(1.4446349, 0, 0, 0, -6.3147e-08, -1.4446349, 0, 1.4446349, -6.3147e-08, 0, 0.24491042, 1.1338272)
 modulate = Color(1, 1, 1, 0.1764706)
 texture = ExtResource("3_gntrk")
 
-[node name="Sprite3D2" type="Sprite3D" parent="Gizmos"]
+[node name="Sprite3D2" type="Sprite3D" parent="Gizmos" unique_id=1100567387]
 transform = Transform3D(2.009396, 0, 0, 0, -8.783349e-08, -2.009396, 0, 2.009396, -8.783349e-08, 0, 0.24491042, 0.0022609234)
 modulate = Color(1, 1, 1, 0.1764706)
 texture = ExtResource("5_5ixxa")
 
-[node name="Label3D" type="Label3D" parent="Gizmos"]
+[node name="Label3D" type="Label3D" parent="Gizmos" unique_id=1798801278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.731916, 0)
 billboard = 1
 text = "Player"
 script = ExtResource("6_nn08x")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1066827272]
 transform = Transform3D(-1, 0, 8.742278e-08, 3.925618e-08, 0.8935125, 0.44903833, -7.8113345e-08, 0.44903833, -0.8935125, 0, 4.033231, -5.1243544)
 visible = false
 
-[node name="PlayerInfluence" type="Area3D" parent="."]
+[node name="PlayerInfluence" type="Area3D" parent="." unique_id=1695244486]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerInfluence"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerInfluence" unique_id=1882863800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8729248, 1.6170917)
 shape = SubResource("CylinderShape3D_52ee3")
 debug_color = Color(1, 0.8000001, 0, 0.41960785)
 
-[node name="ObjectInfluence" type="Area3D" parent="."]
+[node name="ObjectInfluence" type="Area3D" parent="." unique_id=1438658499]
 visible = false
 collision_layer = 4
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ObjectInfluence"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObjectInfluence" unique_id=920872663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8729248, 3.186674)
 visible = false
 shape = SubResource("CylinderShape3D_52ee3")
